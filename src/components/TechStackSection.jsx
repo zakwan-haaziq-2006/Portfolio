@@ -6,12 +6,16 @@ gsap.registerPlugin(ScrollTrigger);
 
 const TECH_GROUPS = [
   {
+    title: 'AI Agents & Applications',
+    items: ['Google ADK', 'LangChain', 'Gemini', 'Hugging Face', 'Streamlit']
+  },
+  {
     title: 'Machine Learning Core',
-    items: ['TensorFlow', 'PyTorch', 'Scikit-Learn', 'HuggingFace']
+    items: ['TensorFlow', 'PyTorch', 'Scikit-learn', 'OpenCV', 'YOLOv8', 'Grad-CAM']
   },
   {
     title: 'Data & Infrastructure',
-    items: ['FastAPI', 'Docker', 'NumPy', 'Pandas']
+    items: ['FastAPI', 'Docker', 'NumPy', 'Pandas', 'PostgreSQL', 'SQLite']
   },
   {
     title: 'Languages',
@@ -23,7 +27,8 @@ const TechStackSection = () => {
   const containerRef = useRef(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const ctx = gsap.matchMedia()
+    ctx.add('(prefers-reduced-motion: no-preference)', () => {
       // Heading animation
       gsap.fromTo('.tech-heading', 
         { opacity: 0, x: -50 },
@@ -38,17 +43,12 @@ const TechStackSection = () => {
       )
 
       // List stagger animation
-      gsap.fromTo('.tech-group',
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1, y: 0, duration: 1.0, stagger: 0.15, ease: 'power2.out',
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: 'top 60%',
-            toggleActions: 'play none none reverse'
-          }
-        }
-      )
+      gsap.utils.toArray('.tech-group').forEach(group => {
+        gsap.from(group.querySelectorAll('h3, span'), {
+          opacity: 0, y: 20, stagger: .06, ease: 'power2.out',
+          scrollTrigger: { trigger: group, start: 'top 95%', end: 'top 68%', scrub: .22 }
+        })
+      })
 
     }, containerRef)
     return () => ctx.revert()
@@ -58,12 +58,12 @@ const TechStackSection = () => {
     <section
       id="tech-section"
       ref={containerRef}
-      className="relative min-h-screen flex items-center py-32 px-12 lg:px-24 bg-transparent overflow-hidden"
+      className="relative min-h-screen flex items-center py-24 px-6 lg:py-32 lg:px-20 bg-[#f5f5f4] overflow-hidden"
       style={{ fontFamily: "'Inter', sans-serif" }}
     >
       <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
         <div className="lg:col-span-4 tech-heading">
-          <h2 className="text-6xl lg:text-8xl font-bold tracking-tighter text-black/20 uppercase">
+          <h2 className="text-6xl lg:text-[clamp(64px,7vw,96px)] font-bold leading-none tracking-tighter text-black/30 uppercase">
             The<br />
             <span className="text-black font-medium">Stack.</span>
           </h2>
@@ -81,7 +81,7 @@ const TechStackSection = () => {
                 {group.items.map(item => (
                   <span 
                     key={item} 
-                    className="px-6 py-3 lg:px-8 lg:py-4 border border-black/10 text-[18px] lg:text-2xl font-medium tracking-tight text-black hover:border-black/40 hover:bg-black/5 transition-all duration-300"
+                    className="px-4 py-2 lg:px-6 lg:py-3 border border-black/15 text-base lg:text-xl font-medium tracking-tight text-black hover:border-black/40 hover:bg-black/5 transition-colors duration-300"
                   >
                     {item}
                   </span>
